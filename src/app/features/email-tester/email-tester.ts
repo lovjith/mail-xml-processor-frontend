@@ -57,14 +57,16 @@ export class EmailTester {
     this.errorMessage.set('');
     this.results.set([]);
 
-    this.emails = [this.emailText];
+    this.emails = [this.emailText]
+      .map(x => x.trim())
+      .filter(x => x.length > 0);
 
     if (this.emails.length === 0) {
       this.errorMessage.set('Please enter at least one email.');
       return;
     }
 
-    this.isProcessing = signal(true);
+    this.isProcessing.set(true);
 
     this.extractionService.processEmails(this.emails)
     .subscribe({
