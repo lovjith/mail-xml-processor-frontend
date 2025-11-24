@@ -1,70 +1,90 @@
-<div class="page">
-  <h1>MailXmlProcessor – Email Tester</h1>
+<mat-card class="page">
 
-  <section class="input-section">
-    <label for="emailText">Raw Email / Thread</label>
+  <mat-card class="editor-card">
 
-    <textarea
-      id="emailText"
-      [(ngModel)]="emailText"
-      rows="18"
-      spellcheck="false">
-    </textarea>
+    <h1>MailXmlProcessor – Email Tester</h1>
 
-    <button (click)="submit()" [disabled]="isProcessing()">
-      {{ isProcessing() ? 'Processing…' : 'Process Email' }}
-    </button>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Raw Email / Thread</mat-label>
 
-    @if (errorMessage()) {
-      <p class="error">{{ errorMessage() }}</p>
-    }
-  </section>
+      <textarea
+        matInput
+        [(ngModel)]="emailText"
+        rows="18">
+      </textarea>
 
-  @if (results().length) {
-    {{ isProcessing() }}
-    {{ results | json}}
-    <section class="results">
-      <h2>Extraction Results ({{ results().length }})</h2>
+    </mat-form-field>
+
+    <div class="actions">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="submit()"
+        [disabled]="isProcessing()">
+        {{ isProcessing() ? 'Processing…' : 'Process Email' }}
+      </button>
+    </div>
+
+  </mat-card>
+
+@if (results().length) {
+  <mat-card class="results-card">
+
+    <h2>Extraction Results ({{ results().length }})</h2>
+
+    <mat-accordion>
 
       @for (result of results(); track result.emailIndex) {
-        <div class="result-card">
-          <h3>Email Index: {{ result.emailIndex }}</h3>
 
-          <div class="block">
-            <h4>Extracted XML Blocks</h4>
-            @if (result.extractedXmlBlocks.length) {
-              <pre>{{ json(result.extractedXmlBlocks) }}</pre>
-            } @else {
-              <span class="muted">None</span>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              Email #{{ result.emailIndex }}
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <h4>XML Blocks</h4>
+          @if (result.extractedXmlBlocks.length) {
+            @for (xml of result.extractedXmlBlocks; track $index) {
+              <pre class="code-block">{{ xml }}</pre>
             }
-          </div>
-
-          <div class="block">
-            <h4>Extracted JSON Blocks</h4>
-            @if (result.extractedJsonBlocks.length) {
-              <pre>{{ json(result.extractedJsonBlocks) }}</pre>
-            } @else {
-              <span class="muted">None</span>
-            }
-          </div>
-
-          <div class="block">
-            <h4>Tagged Fields</h4>
-            @if (result.taggedFields && (json(result.taggedFields) !== '{}')) {
-              <pre>{{ json(result.taggedFields) }}</pre>
-            } @else {
-              <span class="muted">None</span>
-            }
-          </div>
-
-          @if (result.errors.length) {
-            <div class="block error-block">
-              <h4>Errors</h4>
-              <pre>{{ json(result.errors) }}</pre>
-            </div>
+          } @else {
+            <p class="muted">None</p>
           }
-        </div>
+
+          <mat-divider></mat-divider>
+
+          <h4>JSON Blocks</h4>
+          @if (result.extractedJsonBlocks.length) {
+            @for (jsonBlock of result.extractedJsonBlocks; track $index) {
+              <pre class="code-block">{{ json(jsonBlock) }}</pre>
+            }
+          } @else {
+            <p class="muted">None</p>
+          }
+
+          <!-- TODO: Remove tagged fields for now -->
+          @if(false) {
+            <mat-divider></mat-divider>
+
+            <h4>Tagged Fields</h4>
+
+            @if (result.taggedFields && (json(result.taggedFields) !== '{}')) {
+              <pre class="code-block">{{ json(result.taggedFields) }}</pre>
+            } @else {
+              <p class="muted">None</p>
+            }
+          }
+          @if (result.errors.length) {
+            <mat-divider></mat-divider>
+            <h4 class="error">Errors</h4>
+            <pre class="error-block">{{ json(result.errors) }}</pre>
+          }
+        </mat-expansion-panel>
       }
-    </section>
-  }
-</div>
+
+    </mat-accordion>
+
+  </mat-card>
+}
+</mat-card>

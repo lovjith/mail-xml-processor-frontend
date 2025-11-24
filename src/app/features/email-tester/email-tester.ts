@@ -2,6 +2,11 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatInputModule } from '@angular/material/input';
+import { MatCardModule } from '@angular/material/card';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatDividerModule } from '@angular/material/divider';
 import { ExtractionService } from '../../core/services/extraction.service';
 import { ExtractionResult } from '../../core/models/extraction.models';
 
@@ -26,7 +31,15 @@ William`;
 @Component({
   standalone: true,
   selector: 'app-email-tester',
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatButtonModule,
+    MatInputModule,
+    MatCardModule,
+    MatExpansionModule,
+    MatDividerModule
+  ],
   templateUrl: './email-tester.html',
   styleUrls: ['./email-tester.scss']
 })
@@ -56,6 +69,7 @@ export class EmailTester {
     this.extractionService.processEmails(this.emails)
     .subscribe({
       next: (res) => {
+        console.log('Extraction results:', res);
         this.results.set(res);
       },
       error: (err) => {

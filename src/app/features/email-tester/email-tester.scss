@@ -1,82 +1,70 @@
-.page {
-  max-width: 960px;
+.editor-card {
+  max-width: 1200px; 
+  width: 100%;
   margin: 2rem auto;
-  padding: 1.5rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 24px;
 }
 
-h1 {
-  margin-bottom: 1.5rem;
+.results-card {
+  max-width: 1200px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 20px;
 }
 
-.input-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-
-  textarea {
-    font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    border: 1px solid #ccc;
-    resize: vertical;
-  }
-
-  button {
-    align-self: flex-start;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
-    background: #1976d2;
-    color: white;
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: default;
-    }
-  }
-
-  .error {
-    color: #d32f2f;
-    font-size: 0.9rem;
-  }
+.full-width {
+  width: 100% !important;
 }
 
-.results {
-  .result-card {
-    border-radius: 0.75rem;
-    border: 1px solid #ddd;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1rem;
-    background: #fafafa;
-  }
+mat-form-field {
+  width: 100% !important;
+}
 
-  .block {
-    margin-top: 0.75rem;
+textarea {
+  min-height: 400px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
 
-    h4 {
-      margin-bottom: 0.25rem;
-    }
+.actions {
+  margin-top: 20px;
+  text-align: center;
+}
 
-    pre {
-      background: #111827;
-      color: #e5e7eb;
-      padding: 0.75rem;
-      border-radius: 0.5rem;
-      font-size: 0.8rem;
-      overflow-x: auto;
-    }
+.actions button {
+  min-width: 260px;
+  font-weight: 600;
+}
 
-    .muted {
-      color: #6b7280;
-      font-size: 0.85rem;
-    }
-  }
+.results-card {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 20px;
+}
 
-  .error-block pre {
-    background: #451a1a;
-  }
+.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+
+.muted {
+  color: #666;
+}
+
+.error {
+  color: #c62828;
+}
+
+.error-block {
+  background: #ffebee;
+  color: #b71c1c;
+  padding: 12px;
+  border-radius: 8px;
 }

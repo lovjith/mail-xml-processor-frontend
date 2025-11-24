@@ -18,8 +18,6 @@ export class ExtractionService {
 
   processEmails(emails: string[]) {
     const body = { emails };
-    console.log('Outgoing body:', body);
-    console.log('Uri:', `${this.baseUrl}${this.processEndpoint}`);
     
     return this.http.post<ExtractionResult[]>(
       `${this.baseUrl}${this.processEndpoint}`,
