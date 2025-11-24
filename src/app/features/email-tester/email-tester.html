@@ -1,0 +1,70 @@
+<div class="page">
+  <h1>MailXmlProcessor – Email Tester</h1>
+
+  <section class="input-section">
+    <label for="emailText">Raw Email / Thread</label>
+
+    <textarea
+      id="emailText"
+      [(ngModel)]="emailText"
+      rows="18"
+      spellcheck="false">
+    </textarea>
+
+    <button (click)="submit()" [disabled]="isProcessing()">
+      {{ isProcessing() ? 'Processing…' : 'Process Email' }}
+    </button>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+  </section>
+
+  @if (results().length) {
+    {{ isProcessing() }}
+    {{ results | json}}
+    <section class="results">
+      <h2>Extraction Results ({{ results().length }})</h2>
+
+      @for (result of results(); track result.emailIndex) {
+        <div class="result-card">
+          <h3>Email Index: {{ result.emailIndex }}</h3>
+
+          <div class="block">
+            <h4>Extracted XML Blocks</h4>
+            @if (result.extractedXmlBlocks.length) {
+              <pre>{{ json(result.extractedXmlBlocks) }}</pre>
+            } @else {
+              <span class="muted">None</span>
+            }
+          </div>
+
+          <div class="block">
+            <h4>Extracted JSON Blocks</h4>
+            @if (result.extractedJsonBlocks.length) {
+              <pre>{{ json(result.extractedJsonBlocks) }}</pre>
+            } @else {
+              <span class="muted">None</span>
+            }
+          </div>
+
+          <div class="block">
+            <h4>Tagged Fields</h4>
+            @if (result.taggedFields && (json(result.taggedFields) !== '{}')) {
+              <pre>{{ json(result.taggedFields) }}</pre>
+            } @else {
+              <span class="muted">None</span>
+            }
+          </div>
+
+          @if (result.errors.length) {
+            <div class="block error-block">
+              <h4>Errors</h4>
+              <pre>{{ json(result.errors) }}</pre>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>
