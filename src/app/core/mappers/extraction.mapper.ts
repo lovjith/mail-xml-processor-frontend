@@ -11,9 +11,9 @@ export function mapExtractionResult(dto: ExtractionResultDto): ExtractionResult 
       Object.assign(derivedTags, first as Record<string, string>);
     }
   }
-
   return {
     emailIndex: dto.emailIndex,
+    data: dto.data,
     extractedXmlBlocks: dto.extractedXmlBlocks ?? [],
     extractedJsonBlocks: dto.extractedJsonBlocks as any ?? [],
     taggedFields: {

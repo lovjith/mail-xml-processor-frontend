@@ -28,38 +28,34 @@
   </mat-card>
 
 @if (results().length) {
+
   <mat-card class="results-card">
 
     <h2>Extraction Results ({{ results().length }})</h2>
 
-    <mat-accordion>
+    <mat-accordion multi>
 
       @for (result of results(); track result.emailIndex) {
 
-        <mat-expansion-panel>
+        <mat-expansion-panel [expanded]="!!result.data?.costCentre">
           <mat-expansion-panel-header>
             <mat-panel-title>
               Email #{{ result.emailIndex }}
             </mat-panel-title>
           </mat-expansion-panel-header>
 
-          <h4>XML Blocks</h4>
-          @if (result.extractedXmlBlocks.length) {
-            @for (xml of result.extractedXmlBlocks; track $index) {
-              <pre class="code-block">{{ xml }}</pre>
-            }
-          } @else {
-            <p class="muted">None</p>
+          @if (result.data?.costCentre) {
+            <h4>Expenses</h4>
+            <pre class="code-block">{{ json(result.data) }}</pre>
+            <mat-divider></mat-divider>
           }
-
-          <mat-divider></mat-divider>
-
-          <h4>JSON Blocks</h4>
-          @if (result.extractedJsonBlocks.length) {
+          @if (!result.data?.costCentre && result.extractedJsonBlocks.length) {
+            <h4>JSON Blocks</h4>
             @for (jsonBlock of result.extractedJsonBlocks; track $index) {
               <pre class="code-block">{{ json(jsonBlock) }}</pre>
             }
-          } @else {
+          }
+          @if (!result.data?.costCentre && !result.extractedJsonBlocks.length) {
             <p class="muted">None</p>
           }
 

@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatListModule } from '@angular/material/list'
 import { ExtractionService } from '../../core/services/extraction.service';
 import { ExtractionResult } from '../../core/models/extraction.models';
 
@@ -37,6 +38,7 @@ William`;
     MatButtonModule,
     MatInputModule,
     MatCardModule,
+    MatListModule,
     MatExpansionModule,
     MatDividerModule
   ],
